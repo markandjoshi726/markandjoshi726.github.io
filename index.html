@@ -43,23 +43,23 @@ h3{font-size:26px;letter-spacing:-1px;margin:5px 0}article p{margin-bottom:13px;
 <g font-family="monospace" font-size="14"><text x="85" y="182" text-anchor="middle" fill="#91efc9">EGO</text><text x="580" y="44" text-anchor="end" fill="#ffb987" id="state"></text></g></svg>
 <div class="stats"><div><small>Ego speed</small><strong id="speed"></strong></div><div><small>Gap</small><strong id="gap"></strong></div><div><small>Accel. request</small><strong id="acc"></strong></div></div>
 <div class="controls"><button id="play" aria-label="Play replay">▶</button><input id="seek" aria-label="Simulation time" type="range" min="0" max="160" value="34"><output id="time"></output></div></div>
-<p class="note">At <a href="#road" id="jump">7.4 seconds</a>, the controller selects the merging car and requests braking. Press play or drag the slider to inspect the recorded simulation.</p></div></div>
+<p class="note">At <a href="#road" id="jump">7.4 seconds</a>, the controller selects the merging car and requests braking. Press play or drag the slider to inspect the recorded simulation.</p><p class="note"><a href="controller.html">Read the controller case study →</a></p></div></div>
 <section id="work"><h2>Selected projects</h2><div class="grid">
-<article><img src="stm8.webp" alt="KiCad render of the STM8 board with three-digit display"><small>02 / Embedded C · KiCad</small><h3>STM8 voltage monitor</h3><p>I designed a two-layer board and tested relay switching from 80 to 260 V AC. The original prototype opened both relays above 245 V. The reconstructed firmware has separate desktop tests.</p><a href="https://github.com/markandjoshi726/stm8-ac-voltage-monitor">See the bench tests ↗</a></article>
-<article><img src="optical.webp" alt="Optical sensor PCB with RGB emitters around a photodiode"><small>03 / Analog electronics · STM8</small><h3>Optical sensor board</h3><p>Three RGB LEDs illuminate a sample. I tested the photodiode response, amplifier and STM8 signal capture on this HbA1c prototype. Bench tests covered the electronics only.</p><a href="https://github.com/markandjoshi726/hba1c-optical-sensor-board">Inspect the board ↗</a></article>
+<article><img src="stm8.webp" alt="KiCad render of the STM8 board with three-digit display"><small>02 / Embedded C · KiCad</small><h3>STM8 voltage monitor</h3><p>I designed a two-layer board and tested relay switching from 80 to 260 V AC. The original prototype opened both relays above 245 V. The reconstructed firmware has separate desktop tests.</p><a href="stm8.html">Read case study →</a> &nbsp; <a href="https://github.com/markandjoshi726/stm8-ac-voltage-monitor">GitHub ↗</a></article>
+<article><img src="optical.webp" alt="Optical sensor PCB with RGB emitters around a photodiode"><small>03 / Analog electronics · STM8</small><h3>Optical sensor board</h3><p>Three RGB LEDs illuminate a sample. I tested the photodiode response, amplifier and STM8 signal capture on this HbA1c prototype. Bench tests covered the electronics only.</p><a href="optical.html">Read case study →</a> &nbsp; <a href="https://github.com/markandjoshi726/hba1c-optical-sensor-board">GitHub ↗</a></article>
 <article><pre>CAN ID   DATA  /  HEX
 ───────────────────────────────
 307  →   21 04
 407  ←   61 00 07 D0 07 E9 08 02
 407  ←   61 81 08 1B
 
-°C       20.00 20.25 20.50 20.75</pre><small>04 / Linux · C11</small><h3>SocketCAN sensor simulator</h3><p>One request, four temperature readings and two reply frames. A repeatable temperature ramp helps reveal dropped frames and byte order errors without a physical sensor.</p><a href="https://github.com/markandjoshi726/socketcan-sensor-simulator">Run the simulator ↗</a></article>
+°C       20.00 20.25 20.50 20.75</pre><small>04 / Linux · C11</small><h3>SocketCAN sensor simulator</h3><p>One request, four temperature readings and two reply frames. A repeatable temperature ramp helps reveal dropped frames and byte order errors without a physical sensor.</p><a href="socketcan.html">Read case study →</a> &nbsp; <a href="https://github.com/markandjoshi726/socketcan-sensor-simulator">GitHub ↗</a></article>
 <article><pre style="background:#293044;color:#e0e6ff">VERIFICATION     /     ISA
                          
 Instruction width     16 bits
 Registers                   8
 Opcodes exercised          16
-Directed cases             21</pre><small>05 / Verilog · FPGA</small><h3>16-bit RISC processor</h3><p>This single-cycle design uses separate instruction and data memories. The testbench checks a six-instruction program and exercises all 16 opcodes with directed tests.</p><a href="https://github.com/markandjoshi726/16-bit-risc-processor">Review the RTL and waveforms ↗</a></article>
+Directed cases             21</pre><small>05 / Verilog · FPGA</small><h3>16-bit RISC processor</h3><p>This single-cycle design uses separate instruction and data memories. The testbench checks a six-instruction program and exercises all 16 opcodes with directed tests.</p><a href="risc.html">Read case study →</a> &nbsp; <a href="https://github.com/markandjoshi726/16-bit-risc-processor">GitHub ↗</a></article>
 </div></section>
 <section id="about"><h2>About me</h2><div><p>I’m pursuing an M.Sc. in Electrical and Information Technology in Deggendorf, Germany. My work spans circuit design, embedded C and C++ software testing.</p><p>During my internship at Dazzle Robotics, I designed three two-layer PCBs in KiCad and tested prototypes on the bench. In a team project at university, I implemented the C++ longitudinal controller shown above and tested it in four driving scenarios.</p></div></section></main>
 <footer>Markand Joshi · Deggendorf, Germany<a href="https://github.com/markandjoshi726?tab=repositories">All repositories ↗</a><a href="#">Back to top ↑</a></footer>
