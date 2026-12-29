@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markand Joshi | Embedded systems and electronics</title>
 <meta name="description" content="Explore Markand Joshi’s C++ vehicle controller, STM8 firmware, PCB designs and verification projects.">
 <style>
@@ -29,12 +29,12 @@ h3{font-size:26px;letter-spacing:-1px;margin:5px 0}article p{margin-bottom:13px;
 @media(max-width:540px){header b{font-size:16px}nav{font-size:13px}header{gap:6px}header b svg{display:none}.row,.controls,.stats{padding:15px 12px;gap:6px}.stats strong{font-size:19px}.panel small{font-size:9px}.stats span{font-size:11px}pre{font-size:12px}footer{flex-wrap:wrap}h2{font-size:34px}}
 @media(max-width:370px){nav{gap:7px;font-size:12px}header b{font-size:14px}.stats strong{font-size:16px}.stats span{font-size:10px}pre{font-size:11px}}
 </style>
-<link rel="stylesheet" href="language.css">
-<link rel="alternate" hreflang="en" href="https://markandjoshi726.github.io/">
-<link rel="alternate" hreflang="de" href="https://markandjoshi726.github.io/de/">
-<link rel="alternate" hreflang="x-default" href="https://markandjoshi726.github.io/">
+<link rel="stylesheet" href="language.css?v=2">
 
-<header><b><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="#146250" stroke-width="3"><path d="M0 16H8L12 3L20 29L25 16H35"/></svg>Markand Joshi</b><nav><a href="#work">Projects</a><a href="#about">About</a><a href="https://github.com/markandjoshi726">GitHub ↗</a><span class="languages"><span aria-current="page" aria-label="English">EN</span><a href="de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a></span></nav></header>
+</head><body>
+<header><b><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="#146250" stroke-width="3"><path d="M0 16H8L12 3L20 29L25 16H35"/></svg>Markand Joshi</b><nav><a href="#work">Projects</a><a href="#about">About</a><a href="https://github.com/markandjoshi726">GitHub ↗</a></nav><div class="languages" role="group" aria-label="Language / Sprache">
+<button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+<button type="button" lang="de" data-language="de" aria-pressed="false">Deutsch</button></div></header>
 <main><div class="hero"><div><small>Embedded systems &amp; electronics</small>
 <h1>Markand<br>Joshi<i>.</i></h1>
 <p class="intro">I design circuit boards, write firmware and test how the two work together. I’m studying Electrical and Information Technology at Deggendorf Institute of Technology.</p>
@@ -74,25 +74,72 @@ const samples=[[4.0, 20.3454, 31.2561, 4.0, -0.1418, 0.0, 1.0], [4.1, 20.3312, 3
 const el=id=>document.getElementById(id),play=el('play'),seek=el('seek');
 let timer;
 function render(){
+ const german=document.documentElement.lang==='de';
+ const format=(n,d)=>n.toFixed(d).replace('.',german?',':'.');
+ play.setAttribute('aria-label', german ? (timer?'Simulation anhalten':'Simulation abspielen') : (timer?'Pause replay':'Play replay'));
  const [t,v,g,l,a,selected]=samples[+seek.value];
  const x=151+g*12;
  el('lead').setAttribute('transform','translate('+x+' '+(146-l*20)+')');
  el('gapLine').setAttribute('d','M118 146H'+(x-33)+'v'+(-l*20));
  el('lane').setAttribute('stroke-dashoffset',seek.value*6);
- el('state').textContent=selected?(a<0?'BRAKING':'ACCELERATING'):'APPROACH';
+ el('state').textContent=german ? (selected?(a<0?'BREMSEN':'BESCHLEUNIGEN'):'ANNÄHERUNG') : (selected?(a<0?'BRAKING':'ACCELERATING'):'APPROACH');
  for(const [id,n,u] of [['speed',v*3.6,'km/h'],['gap',g,'m'],['acc',a,'m/s²']]){
- el(id).innerHTML=n.toFixed(id==='speed'?1:2)+' <span>'+u+'</span>'}
- el('time').textContent=t.toFixed(1)+' s';
- seek.setAttribute('aria-valuetext',t.toFixed(1)+' seconds');
+ el(id).innerHTML=format(n,id==='speed'?1:2)+' <span>'+u+'</span>'}
+ el('time').textContent=format(t,1)+' s';
+ seek.setAttribute('aria-valuetext',format(t,1)+(german?' Sekunden':' seconds'));
 }
-function pause(){clearInterval(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','Play replay')}
+function pause(){clearInterval(timer);timer=null;play.textContent='▶';render()}
 play.onclick=()=>{
  if(timer)return pause();
  if(+seek.value===160)seek.value=0;
- play.textContent='Ⅱ';play.setAttribute('aria-label','Pause replay');render();
- timer=setInterval(()=>{seek.value++;render();if(+seek.value===160)pause()},100)
+ play.textContent='Ⅱ';
+ timer=setInterval(()=>{seek.value++;render();if(+seek.value===160)pause()},100);render();
 };
 seek.oninput=()=>{pause();render()};
 el('jump').onclick=e=>{e.preventDefault();seek.value=34;seek.oninput();play.focus()};
+document.addEventListener('portfolio-language',render);
 render();
-</script></html>
+</script><script type="application/json" id="translations">{
+  "Markand Joshi | Embedded systems and electronics": "Markand Joshi | Eingebettete Systeme und Elektronik",
+  "Explore Markand Joshi’s C++ vehicle controller, STM8 firmware, PCB designs and verification projects.": "Projekte von Markand Joshi zu Fahrzeugregelung in C++, STM8-Firmware, Leiterplattenentwicklung und Verifikation.",
+  "Projects": "Projekte",
+  "About": "Über mich",
+  "Embedded systems & electronics": "Eingebettete Systeme & Elektronik",
+  "I design circuit boards, write firmware and test how the two work together. I’m studying Electrical and Information Technology at Deggendorf Institute of Technology.": "Ich entwickle Leiterplatten, programmiere Firmware und teste ihr Zusammenspiel. An der Technischen Hochschule Deggendorf studiere ich Elektrotechnik und Informationstechnik im Master.",
+  "Explore projects   ↓": "Projekte ansehen   ↓",
+  "01 / Highway cut-in": "01 / Einscheren",
+  "C++ source ↗": "C++-Code ↗",
+  "Recorded simulation of an orange car merging ahead of a mint green car. Positions are schematic.": "Aufgezeichnete Simulation. Ein orangefarbenes Auto schert vor einem mintgrünen Auto ein. Die Positionen sind schematisch dargestellt.",
+  "Ego speed": "Tempo",
+  "Gap": "Abstand",
+  "Accel. request": "Sollbeschl.",
+  "Play replay": "Simulation abspielen",
+  "Simulation time": "Simulationszeit",
+  "At": "Nach",
+  "7.4 seconds": "7,4 Sekunden",
+  ", the controller selects the merging car and requests braking. Press play or drag the slider to inspect the recorded simulation.": " erkennt der Regler das einscherende Auto als vorausfahrendes Fahrzeug und fordert eine Bremsung an. Starte die Wiedergabe oder bewege den Schieberegler, um die Messwerte zu vergleichen.",
+  "Read the controller case study →": "Zur Längsregelung →",
+  "Selected projects": "Ausgewählte Projekte",
+  "KiCad render of the STM8 board with three-digit display": "KiCad-Ansicht der STM8-Platine mit dreistelliger Anzeige",
+  "STM8 voltage monitor": "STM8-Spannungsüberwachung",
+  "I designed a two-layer board and tested relay switching from 80 to 260 V AC. The original prototype opened both relays above 245 V. The reconstructed firmware has separate desktop tests.": "Ich entwickelte eine zweilagige Leiterplatte und prüfte das Schaltverhalten der Relais bei 80 bis 260 V Wechselspannung. Oberhalb von 245 V öffneten beide Relais des Prototyps. Für die rekonstruierte Firmware gibt es separate Tests am PC.",
+  "Read case study →": "Projektdetails →",
+  "Optical sensor PCB with RGB emitters around a photodiode": "Optische Sensorplatine mit RGB-LEDs rund um eine Fotodiode",
+  "03 / Analog electronics · STM8": "03 / Analogelektronik · STM8",
+  "Optical sensor board": "Optische Sensorplatine",
+  "Three RGB LEDs illuminate a sample. I tested the photodiode response, amplifier and STM8 signal capture on this HbA1c prototype. Bench tests covered the electronics only.": "Drei RGB-LEDs beleuchten eine Probe. Am HbA1c-Prototyp prüfte ich die Reaktion der Fotodiode, die Verstärkung und die Signalerfassung mit dem STM8. Die Tests beschränkten sich auf die Elektronik.",
+  "CAN ID   DATA  /  HEX\n───────────────────────────────\n307  →   21 04\n407  ←   61 00 07 D0 07 E9 08 02\n407  ←   61 81 08 1B\n\n°C       20.00 20.25 20.50 20.75": "CAN-ID  DATEN  /  HEX\n───────────────────────────────\n307  →   21 04\n407  ←   61 00 07 D0 07 E9 08 02\n407  ←   61 81 08 1B\n\n°C       20,00 20,25 20,50 20,75",
+  "SocketCAN sensor simulator": "SocketCAN-Sensorsimulator",
+  "One request, four temperature readings and two reply frames. A repeatable temperature ramp helps reveal dropped frames and byte order errors without a physical sensor.": "Eine Anfrage, vier Temperaturwerte und zwei Antwortframes. Eine reproduzierbare Temperaturfolge macht verlorene Frames und Fehler in der Byte-Reihenfolge auch ohne realen Sensor sichtbar.",
+  "VERIFICATION     /     ISA\n                         \nInstruction width     16 bits\nRegisters                   8\nOpcodes exercised          16\nDirected cases             21": "VERIFIKATION     /     ISA\n\nBefehlsbreite         16 Bit\nRegister                   8\nGetestete Opcodes         16\nGezielte Tests            21",
+  "16-bit RISC processor": "16-Bit-RISC-Prozessor",
+  "This single-cycle design uses separate instruction and data memories. The testbench checks a six-instruction program and exercises all 16 opcodes with directed tests.": "Dieser Einzyklusprozessor hat getrennte Befehls- und Datenspeicher. Die Testbench prüft ein Programm mit sechs Befehlen und deckt mit gezielten Tests alle 16 Opcodes ab.",
+  "About me": "Über mich",
+  "I’m pursuing an M.Sc. in Electrical and Information Technology in Deggendorf, Germany. My work spans circuit design, embedded C and C++ software testing.": "Ich studiere Elektrotechnik und Informationstechnik (M.Sc.) in Deggendorf. Meine Schwerpunkte sind Schaltungsentwicklung, Embedded C und Softwaretests in C++.",
+  "During my internship at Dazzle Robotics, I designed three two-layer PCBs in KiCad and tested prototypes on the bench. In a team project at university, I implemented the C++ longitudinal controller shown above and tested it in four driving scenarios.": "Während meines Praktikums bei Dazzle Robotics entwickelte ich drei zweilagige Leiterplatten mit KiCad und testete die Prototypen im Labor. In einem Hochschulprojekt implementierte ich den oben gezeigten Längsregler in C++ und testete ihn in vier Fahrszenarien.",
+  "Markand Joshi · Deggendorf, Germany": "Markand Joshi · Deggendorf, Deutschland",
+  "All repositories ↗": "Alle Repositories ↗",
+  "Back to top ↑": "Nach oben ↑"
+}</script>
+<script src="language.js?v=2"></script>
+</body></html>

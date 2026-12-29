@@ -1,19 +1,4 @@
-<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>16-Bit-RISC-Prozessor | Markand Joshi</title><meta name="description" content="Der Einzyklusprozessor verarbeitet 16-Bit-Befehle mit acht beschreibbaren Registern und getrennten Befehls- und Datenspeichern. Pankti Hedau und ich entwickelten ihn gemeinsam an der Nirma University.">
-<link rel="stylesheet" href="../project.css"><link rel="stylesheet" href="../language.css">
-<link rel="alternate" hreflang="en" href="https://markandjoshi726.github.io/risc.html">
-<link rel="alternate" hreflang="de" href="https://markandjoshi726.github.io/de/risc.html">
-<link rel="alternate" hreflang="x-default" href="https://markandjoshi726.github.io/risc.html">
-</head><body>
-<header><a href="index.html"><b><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="#146250" stroke-width="3"><path d="M0 16H8L12 3L20 29L25 16H35"/></svg>Markand Joshi</b></a><nav><a href="index.html#work">Projekte</a><a href="index.html#about">Über mich</a><a href="https://github.com/markandjoshi726">GitHub ↗</a><span class="languages"><a href="../risc.html" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="page" aria-label="Deutsch">DE</span></span></nav></header>
-<main><article><div><small>05 / Verilog · Digitale Schaltungstechnik</small>
-<h1>16-Bit-RISC-Prozessor<span>.</span></h1><p>Der Einzyklusprozessor verarbeitet 16-Bit-Befehle mit acht beschreibbaren Registern und getrennten Befehls- und Datenspeichern. Pankti Hedau und ich entwickelten ihn gemeinsam an der Nirma University.</p>
-<a class="source" href="https://github.com/markandjoshi726/16-bit-risc-processor">Zum Repository ↗</a></div>
-<figure><table><tr><th>PC</th><th>Befehlswort</th><th>Operation</th></tr><tr><td>0000</td><td>E045</td><td>R1 ← 5</td></tr><tr><td>0002</td><td>E082</td><td>R2 ← 2</td></tr><tr><td>0004</td><td>2298</td><td>R3 ← R1 + R2</td></tr><tr><td>0006</td><td>3298</td><td>R3 ← R1 − R2</td></tr></table><figcaption>Gezielte Simulation · Erste vier Tests · PC und Befehlswort in Hex</figcaption></figure></article>
-<section><h2>Funktionsweise</h2><ol class="flow"><li><b>Befehlsabruf</b>Programmzähler wählt ein Befehlswort aus</li><li><b>Dekodierung</b>Register auswählen und Steuersignale setzen</li><li><b>Ausführung</b>ALU berechnet Ergebnis oder Adresse</li><li><b>Abschluss</b>Zustand aktualisieren und nächste Befehlsadresse bestimmen</li></ol></section>
-<section class="cols"><div><h2>Wie ein fehlender Schreibzugriff auffällt</h2><p>Das Beispielprogramm schreibt den Wert 2 in das Speicherwort mit der Adresse 1. In der ursprünglichen Datendatei stand dort bereits eine 2. Der Test hätte also auch bei einem fehlerhaften Schreibbefehl bestehen können. Deshalb setzt der Kurztest den Anfangswert auf <code>0xBEEF</code>. Erst wenn das Programm diesen Wert überschreibt, kann der anschließende Lesebefehl die erwartete 2 liefern.</p></div>
-<div><h2>Verifikation</h2><p>Mit Verilator 5.032 bestanden das Testprogramm mit sechs Befehlen und alle 21 gezielten Tests für die 16 Opcodes. Yosys prüft die synthetisierte Schaltung nach dem Auflösen der Modulhierarchie und stellt sicher, dass Flipflops erhalten bleiben.</p><p>Die Simulationen decken ausgewählte Fälle ab. Das Zeitverhalten auf dem FPGA muss separat geprüft werden. Das Repository nennt die Vorlage von FPGA4Student und dokumentiert die späteren Änderungen am Hochschulprojekt.</p></div></section>
-<section><h2>Quellcode und Nachweise</h2><div class="links"><a href="https://github.com/markandjoshi726/16-bit-risc-processor/blob/main/Codes/simulation.txt">Simulationsprotokoll ↗</a><a href="https://github.com/markandjoshi726/16-bit-risc-processor/blob/main/Codes/tb_isa.sv">Testbench ↗</a><a href="https://github.com/markandjoshi726/16-bit-risc-processor/blob/main/docs/evidence.md">RTL und Signalverläufe ↗</a><a href="https://github.com/markandjoshi726/16-bit-risc-processor/actions/workflows/verification.yml">Aktuelle CI-Ergebnisse ↗</a></div></section></main>
-<footer><a href="index.html#work">← Alle Projekte</a><a href="controller.html">Weiter · Längsregelung →</a></footer>
-</body></html>
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Markand Joshi</title>
+<link rel="canonical" href="../risc.html">
+<script>location.replace("../risc.html?lang=de"+location.hash)</script>
+<a href="../risc.html?lang=de">Zum Portfolio</a></html>
